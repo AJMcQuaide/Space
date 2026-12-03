@@ -244,7 +244,6 @@ public class CelestialBody : MonoBehaviour
         {
             Register();
             NameTagController.Instance.Register(this);
-            //
             SetShader(Mr);
         }
 
