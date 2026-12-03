@@ -174,7 +174,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ac102391e1159204e80b8aafa3684047, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  thisCelestialBody: 9
+  thisCelestialBody: 5
   mass: 1.898e+27
   radius: 71492000
   trailColor: {r: 1, g: 1, b: 1, a: 1}

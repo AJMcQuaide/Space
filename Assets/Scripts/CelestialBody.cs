@@ -1,6 +1,5 @@
 using System;
 using Unity.Mathematics;
-using Unity.VisualScripting;
 using UnityEngine;
 
 [RequireComponent(typeof(SphereCollider))]
@@ -28,15 +27,15 @@ public class CelestialBody : MonoBehaviour
     public CelestialBodyType ThisCelestialBody
     {
         get { return thisCelestialBody; }
-        set
-        {
-            if (thisCelestialBody != value)
-            {
-                thisCelestialBody = value;
-                Debug.LogWarning("Celestial body changed");
-                UpdateCelestialBodyParameters(value);
-            }
-        }
+        //set
+        //{
+        //    if (thisCelestialBody != value)
+        //    {
+        //        thisCelestialBody = value;
+        //        Debug.LogWarning("Celestial body changed");
+        //        UpdateCelestialBodyParameters(value);
+        //    }
+        //}
     }
 
     SpaceController sc;
@@ -63,7 +62,17 @@ public class CelestialBody : MonoBehaviour
     /// <summary>
     /// Radius in real world meters
     /// </summary>
-    public float Radius { get { return radius; } set { radius = value; } }
+    public float Radius
+    { get
+        { return radius; }
+        set
+        {
+            if (value > 0)
+            {
+                radius = value;
+            }
+        }
+    }
 
     public double RelativeMass { get; set; }
 
@@ -235,13 +244,8 @@ public class CelestialBody : MonoBehaviour
         {
             Register();
             NameTagController.Instance.Register(this);
+            SetShader(Mr);
         }
-
-        //Send scale to shader
-        Mr.material.SetFloat("_Scale", model.transform.localScale.x);
-
-        //Send outline thickness to shader
-        Mr.material.SetFloat("_OT", sc.OutlineThickness);
 
         //Get trail renderer
         trailRenderer = GetComponent<TrailRenderer>();
@@ -297,7 +301,7 @@ public class CelestialBody : MonoBehaviour
         }
 
         //Set position double to the transform at start
-        Position = sc.Vector3ToDouble3(transform.position);
+        Position = SpaceController.Vector3ToDouble3(transform.position);
 
         //Set previous position equal to starting position
         previousPosition = transform.position;
@@ -511,28 +515,28 @@ public class CelestialBody : MonoBehaviour
         density = (float)Mass / (1.333333f * math.PI * (Radius * Radius * Radius));
     }
 
-    /// <summary>
-    /// Set the scale / radius, mass and colliders of a celestial body to a given prefab example
-    /// </summary>
-    /// <param name="type"></param>
-    public void UpdateCelestialBodyParameters(CelestialBodyType type)
-    {
-        CelestialBody cb = Sc.GetCelestialBodyPrefab((int)type);
+    ///// <summary>
+    ///// Set the scale / radius, mass and colliders of a celestial body to a given prefab example
+    ///// </summary>
+    ///// <param name="type"></param>
+    //public void UpdateCelestialBodyParameters(CelestialBodyType type)
+    //{
+    //    CelestialBody cb = Sc.GetCelestialBodyPrefab((int)type);
 
-        //Set scale/radius
-        float scale = (cb.Radius * 2) / (float)S;
-        model.transform.localScale = new Vector3(scale, scale, scale);
+    //    //Set scale/radius
+    //    float scale = (cb.Radius * 2) / (float)S;
+    //    model.transform.localScale = new Vector3(scale, scale, scale);
 
-        //Set collider
-        SphereCollider collider = GetComponent<SphereCollider>();
-        collider.isTrigger = true;
-        collider.radius = scale * 0.5f;
+    //    //Set collider
+    //    SphereCollider collider = GetComponent<SphereCollider>();
+    //    collider.isTrigger = true;
+    //    collider.radius = scale * 0.5f;
 
-        //Set mass
-        mass = cb.mass;
+    //    //Set mass
+    //    mass = cb.mass;
 
-        Debug.LogWarning("Current scale: " + model.transform.parent.gameObject.name + " " + model.transform.localScale + " New scale: " + cb.model.transform.parent.gameObject.name + " " + cb.model.transform.localScale);
-    }
+    //    Debug.LogWarning("Current scale: " + model.transform.parent.gameObject.name + " " + model.transform.localScale + " New scale: " + cb.model.transform.parent.gameObject.name + " " + cb.model.transform.localScale);
+    //}
 
     /// <summary>
     /// Set the velocity of the celestial body based on the input speed, and the direction is taken from the manipulation tool's forward
@@ -585,6 +589,7 @@ public class CelestialBody : MonoBehaviour
     {
         if (ghostMode)
         {
+            //Ghost mode, temp material for placement
             Mr.material = Sc.GhostMaterial;
             if (registered)
             {
@@ -596,7 +601,12 @@ public class CelestialBody : MonoBehaviour
         }
         else
         {
+            //Full material, not-Ghost mode
             Mr.material = mat;
+
+            //Update/Set Shader
+            SetShader(Mr);
+
             if (registered == false)
             {
                 Register();
@@ -604,6 +614,15 @@ public class CelestialBody : MonoBehaviour
             }
         }
     }    
+
+    public void SetShader(MeshRenderer mr)
+    {
+        //Send scale to shader
+        mr.material.SetFloat("_Scale", model.transform.localScale.x);
+
+        //Send outline thickness to shader
+        mr.material.SetFloat("_OT", sc.OutlineThickness);
+    }
 
     private void OnDisable()
     {

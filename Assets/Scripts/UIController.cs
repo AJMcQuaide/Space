@@ -153,10 +153,10 @@ public class UIController : MonoBehaviour
         //Set name
         insertedCB.name = sc.GetCelestialBodyPrefab(dropdownAddCB.value).name;
         //Set initial speed
-        insertedCB.SetVelocityToManipulationForward(SpaceController.StringToFloat(addCBInputSpeed.text));
+        insertedCB.SetVelocityToManipulationForward(SpaceController.StringToFloat(addCBInputSpeed.text, "8"));
 
 
-        //Swap useage of button
+        //Swap useage of button from "Add" which puts it in a ghost mode to choose location, to "Confirm" which fully creates the object
         addCBButton.onClick.RemoveAllListeners();
         addCBButton.onClick.AddListener(ConfirmCelestialBody);
 

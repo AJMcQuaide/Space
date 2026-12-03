@@ -38,6 +38,9 @@ public class Inspector : MonoBehaviour
     [SerializeField]
     TMP_InputField radius;
 
+    [SerializeField]
+    TMP_Dropdown thisCelestialBodyDropdown;
+
     bool inspectorInputFieldSelected = false;
 
     private void Awake()
@@ -64,32 +67,51 @@ public class Inspector : MonoBehaviour
     }
 
     /// <summary>
-    /// Update the inspector in the UI by sending information to it, linked to the inspector 'Update' button
+    /// Push properties to the Celestial body, read from the data in the inspector
     /// </summary>
     public void PushInspectorValues()
     {
-        CelestialBody cb = sc.Cc.CameraTrackedObject;
+        CelestialBody current = sc.Cc.CameraTrackedObject;
         //Only modify the object if the game is paused, and if there is a Celestial Body to modify
-        if (cb != null && sc.InPlayMode == false)
+        if (current != null && sc.InPlayMode == false)
         {
             Debug.Log("Push inspector data");
+
+            CelestialBody dropdownSelection = sc.GetCelestialBodyPrefab(thisCelestialBodyDropdown.value);
+            if (current != dropdownSelection)
+            {
+                CelestialBody newCB = Instantiate(sc.GetCelestialBodyPrefab(thisCelestialBodyDropdown.value));
+                newCB.Position = current.Position;
+                newCB.transform.position = current.transform.position;
+                newCB.Velocity = current.Velocity;
+                newCB.transform.rotation = current.transform.rotation;
+
+                Destroy(current.gameObject);
+                Debug.LogWarning(current.name + " replaced with " + newCB.name);
+            }
+
+            //Set Name
             sc.Cc.CameraTrackedObject.name = celestialBodyName.text;
 
-            //Set position from input text
-            Vector3 pos = new Vector3(SpaceController.StringToFloat(xPos.text), SpaceController.StringToFloat(yPos.text), SpaceController.StringToFloat(zPos.text));
-            cb.transform.position = pos;
+            //Set position
+            Vector3 pos = new Vector3(SpaceController.StringToFloat(xPos.text, "1"), SpaceController.StringToFloat(yPos.text, "2"), SpaceController.StringToFloat(zPos.text, "3"));
+            current.transform.position = pos;
+            current.Position = SpaceController.Vector3ToDouble3(current.transform.position);
 
             //Set rotation
-            Vector3 eulerAnglesInput = new Vector3(SpaceController.StringToFloat(xRot.text), SpaceController.StringToFloat(yRot.text), SpaceController.StringToFloat(zRot.text));
-            Quaternion rot = Quaternion.LookRotation(eulerAnglesInput);
+            Vector3 eulerAnglesInput = new Vector3(SpaceController.StringToFloat(xRot.text, "4"), SpaceController.StringToFloat(yRot.text, "5"), SpaceController.StringToFloat(zRot.text, "6"));
+            Quaternion rot = Quaternion.Euler(eulerAnglesInput);
 
             //Set the manipulation tool to the input rotation
             sc.ObjectManipulation.RotationTool.transform.rotation = rot;
 
             //Now that the rotation tool is pointed in the right direction, set the Celestial Body to match it
-            cb.SetVelocityToManipulationForward(cb.Speed);
+            current.SetVelocityToManipulationForward(current.Speed);
 
-            //Consider the field deselected
+            //Set Radius
+            current.Radius = SpaceController.StringToFloat(radius.text, "7");
+
+            //Call deselect
             OnInputFieldDeSelected();
         }
         else
@@ -100,28 +122,47 @@ public class Inspector : MonoBehaviour
     }
 
     /// <summary>
-    /// Update the inspector with selected Celestial Body information
+    /// Pull data into the inspector from the Celestial Body
     /// </summary>
     public void PullInspectorValues()
     {
-        CelestialBody cb = sc.Cc.CameraTrackedObject;
-        if (cb != null)
+        CelestialBody current = sc.Cc.CameraTrackedObject;
+
+        //Change Celestial Body if a diffrent one is selected in the dropdown menu
+        if (current != null && current.GhostMode == false)
         {
-            celestialBodyName.text = cb.name;
-            radius.text = cb.Radius.ToString();
+            //Update the inspector Celestial Body dropdown to show the selected Celestial Body
+            //Add and remove the listener so that programatically changing the value doesnt trigger the method which pauses the updating of the Inspector
+            thisCelestialBodyDropdown.onValueChanged.RemoveListener(OnInputFieldSelected);
+            thisCelestialBodyDropdown.value = (int)current.ThisCelestialBody;
+            thisCelestialBodyDropdown.onValueChanged.AddListener(OnInputFieldSelected);
+            thisCelestialBodyDropdown.RefreshShownValue();
 
-            //Set position
-            xPos.text = cb.transform.position.x.ToString("F2");
-            yPos.text = cb.transform.position.y.ToString("F2");
-            zPos.text = cb.transform.position.z.ToString("F2");
+            celestialBodyName.text = current.name;
+            radius.text = current.Radius.ToString();
 
-            //Set rotation
-            Vector3 dir = sc.ObjectManipulation.RotationTool.transform.forward;
-            Quaternion rot = Quaternion.LookRotation(dir);
-            Vector3 euler = new Vector3(rot.eulerAngles.x, rot.eulerAngles.y, rot.eulerAngles.z);
-            xRot.text = euler.x.ToString("F0");
-            yRot.text = euler.y.ToString("F0");
-            zRot.text = euler.z.ToString("F0");
+            //Pull position
+            xPos.text = current.transform.position.x.ToString("F2");
+            yPos.text = current.transform.position.y.ToString("F2");
+            zPos.text = current.transform.position.z.ToString("F2");
+
+            //Pull rotation
+            //Vector3 dir = sc.ObjectManipulation.RotationTool.transform.forward;
+            Vector3 dir = new Vector3((float)current.Velocity.x, (float)current.Velocity.y, (float)current.Velocity.z).normalized;
+            if (dir.sqrMagnitude > 0f)
+            {
+                Quaternion rot = Quaternion.LookRotation(dir);
+                Vector3 euler = new Vector3(rot.eulerAngles.x, rot.eulerAngles.y, rot.eulerAngles.z);
+                xRot.text = euler.x.ToString("F0");
+                yRot.text = euler.y.ToString("F0");
+                zRot.text = euler.z.ToString("F0");
+            }
+            else
+            {
+                xRot.text = "0";
+                yRot.text = "0";
+                zRot.text = "0";
+            }
         }
     }
 
@@ -141,6 +182,19 @@ public class Inspector : MonoBehaviour
     }
 
     /// <summary>
+    /// Called when you click on a dropdown input field
+    /// </summary>
+    /// <param name="start"></param>
+    public void OnInputFieldSelected(int start)
+    {
+        if (sc.InPlayMode == false)
+        {
+            inspectorInputFieldSelected = true;
+            Debug.LogWarning("Dropdown SELECTED: start: " + start);
+        }
+    }
+
+    /// <summary>
     /// Called when you click off of an inspector input field
     /// </summary>
     /// <param name="text"></param>
@@ -153,52 +207,41 @@ public class Inspector : MonoBehaviour
         //Start the coroutine which pulls inspector data once you de select
         //If you clicked inside of a inspector field, but didnt click 'Update' new pulled data overwrites your input
         StartCoroutine(UpdateInspector());
-        Debug.LogWarning("Input field DE-SELECFTED: ");
     }
 
     private void OnEnable()
     {
         //Position
         xPos.onTextSelection.AddListener(OnInputFieldSelected);
-        //xPos.onDeselect.AddListener(OnInputFieldDeSelected);
 
         yPos.onTextSelection.AddListener(OnInputFieldSelected);
-        //yPos.onDeselect.AddListener(OnInputFieldDeSelected);
 
         zPos.onTextSelection.AddListener(OnInputFieldSelected);
-        //zPos.onDeselect.AddListener(OnInputFieldDeSelected);
 
         //Rotate
         xRot.onTextSelection.AddListener(OnInputFieldSelected);
-        //xRot.onDeselect.AddListener(OnInputFieldDeSelected);
 
         yRot.onTextSelection.AddListener(OnInputFieldSelected);
-        //yRot.onDeselect.AddListener(OnInputFieldDeSelected);
 
         zRot.onTextSelection.AddListener(OnInputFieldSelected);
-        //zRot.onDeselect.AddListener(OnInputFieldDeSelected);
+
+        thisCelestialBodyDropdown.onValueChanged.AddListener(OnInputFieldSelected);
     }
 
     private void OnDisable()
     {
         //Position
         xPos.onTextSelection.RemoveListener(OnInputFieldSelected);
-        //xPos.onDeselect.RemoveListener(OnInputFieldDeSelected);
 
         yPos.onTextSelection.RemoveListener(OnInputFieldSelected);
-        //yPos.onDeselect.RemoveListener(OnInputFieldDeSelected);
 
         zPos.onTextSelection.RemoveListener(OnInputFieldSelected);
-        //zPos.onDeselect.RemoveListener(OnInputFieldDeSelected);
 
         //Rotate
         xRot.onTextSelection.RemoveListener(OnInputFieldSelected);
-        //xRot.onDeselect.RemoveListener(OnInputFieldDeSelected);
 
         yRot.onTextSelection.RemoveListener(OnInputFieldSelected);
-        //yRot.onDeselect.RemoveListener(OnInputFieldDeSelected);
 
         zRot.onTextSelection.RemoveListener(OnInputFieldSelected);
-        //zRot.onDeselect.RemoveListener(OnInputFieldDeSelected);
     }
 }

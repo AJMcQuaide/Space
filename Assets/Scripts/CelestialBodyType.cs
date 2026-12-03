@@ -1,15 +1,15 @@
 
 public enum CelestialBodyType 
 {
-    Pluto = 0,
-    EarthMoon = 1,
-    Mercury = 2,
-    Mars = 3,
-    Venus = 4,
-    Earth = 5,
-    Uranus = 6,
-    Neptune = 7,
-    Saturn = 8,
-    Jupiter = 9,
+    Mercury = 0,
+    Venus = 1,
+    Earth = 2,
+    EarthMoon = 3,
+    Mars = 4,
+    Jupiter = 5,
+    Saturn = 6,
+    Uranus = 7,
+    Neptune = 8,
+    Pluto = 9,
     Sun = 10
 }

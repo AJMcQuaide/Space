@@ -281,7 +281,7 @@ public class SpaceController : MonoBehaviour
         return CelestialBodyPrefabs[index].GetComponent<CelestialBody>();
     }
 
-    public double3 Vector3ToDouble3(Vector3 vector3)
+    public static double3 Vector3ToDouble3(Vector3 vector3)
     {
         double3 double3 = new(vector3.x, vector3.y, vector3.z);
         return double3;
@@ -309,7 +309,7 @@ public class SpaceController : MonoBehaviour
     /// </summary>
     /// <param name="text"></param>
     /// <returns></returns>
-    public static float StringToFloat(string text)
+    public static float StringToFloat(string text, string name)
     {
         if (float.TryParse(text, out float result))
         {
@@ -317,7 +317,7 @@ public class SpaceController : MonoBehaviour
         }
         else
         {
-            Debug.LogError("Failed to parse (Cannot convert string to float)");
+            Debug.LogError(name + " Failed to parse (Cannot convert string to float)");
             return 0f;
         }
     }
