@@ -112,15 +112,16 @@ public class CameraController : MonoBehaviour
         //Go to object when clicked on specified layer (Celestial Body)
         Picked = Picking(1 << 6);
 
-        //If the left mouse is clicked, a Celestial Body is being hovered over, and your not dragging your mouse, then track the object
+        //Select Celestial Body and track
         if (Mouse.current.leftButton.wasPressedThisFrame && Picked != null && SpaceController.Instance.ObjectManipulation.IsDragging == false)
         {
             SelectCelestialBody();
         }
 
-        //If you click the right button, un-select a Celestial Body
+        //Un-select Celestial Body
         if (Mouse.current.rightButton.wasPressedThisFrame)
         {
+            cameraTrackedObject.Selected = false;
             TrackObject = false;
             cameraTrackedObject = null;
             UIController.Instance.Inspector.gameObject.SetActive(false);
