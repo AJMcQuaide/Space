@@ -1,4 +1,5 @@
 using System.Collections;
+using System.Security.Cryptography;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -90,10 +91,10 @@ public class UIController : MonoBehaviour
 
         SetSpriteState();
 
-        //Inspector starts pulling data again, if the user hits play
-        if (sc.InPlayMode)
+        //Inspector starts pulling data again, if the user hits play and there is a object being tracked
+        if (Inspector.gameObject.activeSelf && sc.InPlayMode)
         {
-            Inspector.OnInputFieldDeSelected();
+            StartCoroutine(Inspector.UpdateInspector());
         }
     }
 
@@ -153,7 +154,7 @@ public class UIController : MonoBehaviour
         //Set name
         insertedCB.name = sc.GetCelestialBodyPrefab(dropdownAddCB.value).name;
         //Set initial speed
-        insertedCB.SetVelocityToManipulationForward(SpaceController.StringToFloat(addCBInputSpeed.text, "8"));
+        insertedCB.SetVelocityToManipulationForward(SpaceController.StringToFloat(addCBInputSpeed.text));
 
 
         //Swap useage of button from "Add" which puts it in a ghost mode to choose location, to "Confirm" which fully creates the object

@@ -309,7 +309,7 @@ public class SpaceController : MonoBehaviour
     /// </summary>
     /// <param name="text"></param>
     /// <returns></returns>
-    public static float StringToFloat(string text, string name)
+    public static float StringToFloat(string text)
     {
         if (float.TryParse(text, out float result))
         {
@@ -317,7 +317,6 @@ public class SpaceController : MonoBehaviour
         }
         else
         {
-            Debug.LogError(name + " Failed to parse (Cannot convert string to float)");
             return 0f;
         }
     }

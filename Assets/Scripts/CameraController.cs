@@ -111,37 +111,25 @@ public class CameraController : MonoBehaviour
 
         //Go to object when clicked on specified layer (Celestial Body)
         Picked = Picking(1 << 6);
-        if (Picked != null && Mouse.current.leftButton.wasPressedThisFrame && SpaceController.Instance.ObjectManipulation.IsDragging == false)
+
+        //If the left mouse is clicked, a Celestial Body is being hovered over, and your not dragging your mouse, then track the object
+        if (Mouse.current.leftButton.wasPressedThisFrame && Picked != null && SpaceController.Instance.ObjectManipulation.IsDragging == false)
         {
-            TrackObject = true;
-            CameraTrackedObject = Picked.GetComponent<CelestialBody>();
-            AudioController.PlaySound(AudioController.Instance.PlanetFocusSound, 0.75f);
-
-            //Set the rotation tool starting direction on clicking a celestial body
-            if (sc.ObjectManipulation.MoveToolActive == false)
-            {
-                sc.ObjectManipulation.ReAlignDirectionTool();
-            }
-            //Set the position of the manipulation tool on click
-            sc.ObjectManipulation.ReSetManipulationToolPosition();
-
-            //Show information in inspector about Celestial Body when clicked
-            UIController.Instance.Inspector.PullInspectorValues();
-
-            //Start coroutine to push position and rotation of Celestial Body to inspector when clicked
-            StartCoroutine(UIController.Instance.Inspector.UpdateInspector());
+            SelectCelestialBody();
         }
+
+        //If you click the right button, un-select a Celestial Body
+        if (Mouse.current.rightButton.wasPressedThisFrame)
+        {
+            TrackObject = false;
+            cameraTrackedObject = null;
+            UIController.Instance.Inspector.gameObject.SetActive(false);
+        }
+
+        //Track the object with the camera
         if (TrackObject)
         {
-            if (CameraTrackedObject != null)
-            {
-                Target = CameraTrackedObject.transform.position;
-            }
-            else
-            {
-                //Stop tracking the object because there is no object
-                TrackObject = false;
-            }
+            Target = CameraTrackedObject.transform.position;
         }
 
         //Set Position and Rotation for camera (In Update - positioning celestial bodies are in Fixed Update (earlier))
@@ -248,5 +236,32 @@ public class CameraController : MonoBehaviour
 
         //Smooth the camera distance
         camDistanceSmooth = Mathf.Lerp(camDistanceSmooth, camDistance, zoomSensativity);
+    }
+
+    /// <summary>
+    /// Select a Celestial Body to track
+    /// </summary>
+    void SelectCelestialBody()
+    {
+        TrackObject = true;
+        CameraTrackedObject = Picked.GetComponent<CelestialBody>();
+        AudioController.PlaySound(AudioController.Instance.PlanetFocusSound, 0.75f);
+
+        //Set the rotation tool starting direction on clicking a celestial body
+        if (sc.ObjectManipulation.MoveToolActive == false)
+        {
+            sc.ObjectManipulation.ReAlignDirectionTool();
+        }
+        //Set the position of the manipulation tool on click
+        sc.ObjectManipulation.ReSetManipulationToolPosition();
+
+        //Show the Inspector
+        UIController.Instance.Inspector.gameObject.SetActive(true);
+
+        //Show information in inspector about Celestial Body when clicked
+        UIController.Instance.Inspector.PullInspectorValues();
+
+        //Start coroutine to push position and rotation of Celestial Body to inspector when clicked
+        StartCoroutine(UIController.Instance.Inspector.UpdateInspector());
     }
 }

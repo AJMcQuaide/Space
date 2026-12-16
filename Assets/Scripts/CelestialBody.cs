@@ -67,13 +67,18 @@ public class CelestialBody : MonoBehaviour
         { return radius; }
         set
         {
-            if (value > 0)
+            if (value > 0 && value != radius)
             {
                 radius = value;
+                UpdateRadius(radius);
+                UpdateDensity(Radius, (float)Mass);
             }
         }
     }
 
+    /// <summary>
+    /// The mass which takes into the increase due to velocity
+    /// </summary>
     public double RelativeMass { get; set; }
 
     /// <summary>
@@ -310,7 +315,7 @@ public class CelestialBody : MonoBehaviour
         SchwarzschildRadius();
 
         //Set density
-        UpdateDensity();
+        UpdateDensity(Radius, (float)Mass);
 
         //Set Layer
         gameObject.layer = LayerMask.NameToLayer("CelestialBody");
@@ -507,14 +512,6 @@ public class CelestialBody : MonoBehaviour
         Speed = velocityMagnitude;
     }
 
-    /// <summary>
-    /// Calculate the density of the celestrial body
-    /// </summary>
-    public void UpdateDensity()
-    {
-        density = (float)Mass / (1.333333f * math.PI * (Radius * Radius * Radius));
-    }
-
     ///// <summary>
     ///// Set the scale / radius, mass and colliders of a celestial body to a given prefab example
     ///// </summary>
@@ -613,7 +610,19 @@ public class CelestialBody : MonoBehaviour
                 NameTagController.Instance.Register(this);
             }
         }
-    }    
+    }
+
+    void UpdateRadius(float radius)
+    {
+        float scale = (radius * 2f) / (float)S;
+        model.transform.localScale = new Vector3(scale, scale, scale);
+    }
+
+    void UpdateDensity(float radius, float mass)
+    {
+        float volume = (4f/3f) * math.PI * (radius * radius * radius);
+        density = (float)mass / volume;
+    }
 
     public void SetShader(MeshRenderer mr)
     {
