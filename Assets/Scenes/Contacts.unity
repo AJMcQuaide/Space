@@ -1118,6 +1118,17 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: ab25919e282f1ac4a950e80376533e23, type: 3}
+--- !u!114 &1393689363 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 8102718194497992254, guid: 282072b3505e1bd4ba7fe11950b7301f, type: 3}
+  m_PrefabInstance: {fileID: 6434734001382937501}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2da0c512f12947e489f739169773d7ca, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!114 &1429844600 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 5156441863841884107, guid: 7258ffb771c449b438cf0ab8b7478a08, type: 3}
@@ -1886,6 +1897,10 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: 150
       objectReference: {fileID: 0}
+    - target: {fileID: 2593285196276643329, guid: 282072b3505e1bd4ba7fe11950b7301f, type: 3}
+      propertyPath: nameText
+      value: 
+      objectReference: {fileID: 1393689363}
     - target: {fileID: 2715905377745387431, guid: 282072b3505e1bd4ba7fe11950b7301f, type: 3}
       propertyPath: m_Name
       value: Canvas

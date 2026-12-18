@@ -22,7 +22,7 @@ public class Inspector : MonoBehaviour
     /// The name of the celestial body that the user has selected, as shown in the inspector
     /// </summary>
     [SerializeField]
-    TMP_InputField celestialBodyName;
+    TMP_InputField nameText;
 
     //bool updateInspector = true;
 
@@ -53,7 +53,7 @@ public class Inspector : MonoBehaviour
     [SerializeField]
     TMP_Dropdown thisCelestialBodyDropdown;
 
-    bool inspectorInputFieldSelected = false;
+    bool stopInspector = false;
 
     private void Awake()
     {
@@ -69,8 +69,9 @@ public class Inspector : MonoBehaviour
         Debug.LogWarning("Start Inspector");
         WaitForSeconds delay = new WaitForSeconds(0.2f);
         CelestialBody cb = Sc.Cc.CameraTrackedObject;
+        stopInspector = false;
 
-        while (inspectorInputFieldSelected == false && cb != null)
+        while (stopInspector == false && cb != null)
         {
             PullInspectorValues();
             yield return delay;
@@ -103,7 +104,7 @@ public class Inspector : MonoBehaviour
             }
 
             //Set Name
-            Sc.Cc.CameraTrackedObject.name = celestialBodyName.text;
+            Sc.Cc.CameraTrackedObject.name = nameText.text;
 
             //Set position
             Vector3 pos = new Vector3(SpaceController.StringToFloat(xPos.text), SpaceController.StringToFloat(yPos.text), SpaceController.StringToFloat(zPos.text));
@@ -153,9 +154,9 @@ public class Inspector : MonoBehaviour
             thisCelestialBodyDropdown.onValueChanged.AddListener(OnInputFieldSelected);
             thisCelestialBodyDropdown.RefreshShownValue();
 
-            celestialBodyName.text = current.name;
-            radiusText.text = current.Radius.ToString();
-            massText.text = current.Mass.ToString();
+            nameText.text = current.name;
+            radiusText.text = current.Radius.ToString("F0");
+            massText.text = current.Mass.ToString("e3");
 
             //Pull position
             xPos.text = current.transform.position.x.ToString("F2");
@@ -192,7 +193,7 @@ public class Inspector : MonoBehaviour
     {
         if (Sc.InPlayMode == false)
         {
-            inspectorInputFieldSelected = true;
+            stopInspector = true;
             //Debug.LogWarning("Input field SELECTED: " + text + " start: " + start + " end: " + end);
         }
     }
@@ -205,7 +206,7 @@ public class Inspector : MonoBehaviour
     {
         if (Sc.InPlayMode == false)
         {
-            inspectorInputFieldSelected = true;
+            stopInspector = true;
             //Debug.LogWarning("Dropdown SELECTED: start: " + start);
         }
     }
@@ -227,6 +228,9 @@ public class Inspector : MonoBehaviour
 
     private void OnEnable()
     {
+        //Name
+        nameText.onTextSelection.AddListener(OnInputFieldSelected);
+
         //Position
         xPos.onTextSelection.AddListener(OnInputFieldSelected);
 
@@ -253,6 +257,9 @@ public class Inspector : MonoBehaviour
 
     private void OnDisable()
     {
+        //Name
+        nameText.onTextSelection.RemoveListener(OnInputFieldSelected);
+
         //Position
         xPos.onTextSelection.RemoveListener(OnInputFieldSelected);
 
@@ -266,5 +273,14 @@ public class Inspector : MonoBehaviour
         yRot.onTextSelection.RemoveListener(OnInputFieldSelected);
 
         zRot.onTextSelection.RemoveListener(OnInputFieldSelected);
+
+        //Radius
+        radiusText.onTextSelection.RemoveListener(OnInputFieldSelected);
+
+        //Mass
+        massText.onTextSelection.RemoveListener(OnInputFieldSelected);
+
+        //Celestial Body Dropdown manu
+        thisCelestialBodyDropdown.onValueChanged.RemoveListener(OnInputFieldSelected);
     }
 }

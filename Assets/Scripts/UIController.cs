@@ -92,7 +92,7 @@ public class UIController : MonoBehaviour
         SetSpriteState();
 
         //Inspector starts pulling data again, if the user hits play and there is a object being tracked
-        if (Inspector.gameObject.activeSelf && sc.InPlayMode)
+        if (Inspector.gameObject.activeSelf == true && sc.InPlayMode)
         {
             StartCoroutine(Inspector.UpdateInspector());
         }

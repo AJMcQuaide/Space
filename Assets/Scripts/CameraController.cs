@@ -102,6 +102,9 @@ public class CameraController : MonoBehaviour
             Debug.Log("Found missing objectHighlighter in " + GetType());
         }
         sc = SpaceController.Instance;
+
+        //Hide the Inspector
+        UIController.Instance.Inspector.gameObject.SetActive(false);
     }
 
     private void Update()
