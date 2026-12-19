@@ -94,6 +94,7 @@ public class UIController : MonoBehaviour
         //Inspector starts pulling data again, if the user hits play and there is a object being tracked
         if (Inspector.gameObject.activeSelf == true && sc.InPlayMode)
         {
+            Inspector.InspectorRunning = true;
             StartCoroutine(Inspector.UpdateInspector());
         }
     }

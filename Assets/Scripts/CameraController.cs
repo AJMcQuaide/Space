@@ -86,6 +86,19 @@ public class CameraController : MonoBehaviour
     GameObject picked;
     public GameObject Picked { get { return picked; } set { picked = value; } }
 
+    Inspector inspector;
+    public Inspector Inspector
+    {
+        get
+        {
+            if (inspector == null)
+            {
+                inspector = UIController.Instance.Inspector;
+            }
+            return inspector;
+        }
+    }
+
     private void Awake()
     {
         cam = GetComponent<Camera>();
@@ -104,7 +117,7 @@ public class CameraController : MonoBehaviour
         sc = SpaceController.Instance;
 
         //Hide the Inspector
-        UIController.Instance.Inspector.gameObject.SetActive(false);
+        Inspector.gameObject.SetActive(false);
     }
 
     private void Update()
@@ -127,7 +140,8 @@ public class CameraController : MonoBehaviour
             cameraTrackedObject.Selected = false;
             TrackObject = false;
             cameraTrackedObject = null;
-            UIController.Instance.Inspector.gameObject.SetActive(false);
+            Inspector.InspectorRunning = false;
+            Inspector.gameObject.SetActive(false);
         }
 
         //Track the object with the camera
@@ -260,12 +274,16 @@ public class CameraController : MonoBehaviour
         sc.ObjectManipulation.ReSetManipulationToolPosition();
 
         //Show the Inspector
-        UIController.Instance.Inspector.gameObject.SetActive(true);
+        Inspector.gameObject.SetActive(true);
 
         //Show information in inspector about Celestial Body when clicked
-        UIController.Instance.Inspector.PullInspectorValues();
+        Inspector.PullInspectorValues();
 
-        //Start coroutine to push position and rotation of Celestial Body to inspector when clicked
-        StartCoroutine(UIController.Instance.Inspector.UpdateInspector());
+        if (Inspector.InspectorRunning == false)
+        {
+            //Start coroutine to push position and rotation of Celestial Body to inspector when clicked
+            Inspector.InspectorRunning = true;
+            StartCoroutine(Inspector.UpdateInspector());
+        }
     }
 }

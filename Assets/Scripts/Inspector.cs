@@ -53,7 +53,15 @@ public class Inspector : MonoBehaviour
     [SerializeField]
     TMP_Dropdown thisCelestialBodyDropdown;
 
-    bool stopInspector = false;
+    /// <summary>
+    /// Allows or doesnt allow the inspector to run, meaning pull data from the selected Celestial Body
+    /// </summary>
+    bool inspectorRunning = false;
+    public bool InspectorRunning
+    {
+        get {  return inspectorRunning; }
+        set {  inspectorRunning = value; }
+    }
 
     private void Awake()
     {
@@ -66,17 +74,18 @@ public class Inspector : MonoBehaviour
     /// <returns></returns>
     public IEnumerator UpdateInspector()
     {
-        Debug.LogWarning("Start Inspector");
         WaitForSeconds delay = new WaitForSeconds(0.2f);
         CelestialBody cb = Sc.Cc.CameraTrackedObject;
-        stopInspector = false;
+        Debug.LogWarning("Inspector Running");
 
-        while (stopInspector == false && cb != null)
+        while (inspectorRunning == true && cb != null)
         {
             PullInspectorValues();
+            Debug.LogWarning("Inspector cycle");
             yield return delay;
         }
-        Debug.LogWarning("End Inspector");
+        Debug.LogWarning("Inspector Ended");
+        yield return null;
     }
 
     /// <summary>
@@ -128,6 +137,7 @@ public class Inspector : MonoBehaviour
             cameraTracked.Mass = SpaceController.StringToFloat(massText.text);
 
             //Start up Inspector pull values again
+            inspectorRunning = true;
             StartCoroutine(UpdateInspector());
         }
         else
@@ -193,7 +203,7 @@ public class Inspector : MonoBehaviour
     {
         if (Sc.InPlayMode == false)
         {
-            stopInspector = true;
+            inspectorRunning = false;
             //Debug.LogWarning("Input field SELECTED: " + text + " start: " + start + " end: " + end);
         }
     }
@@ -206,7 +216,7 @@ public class Inspector : MonoBehaviour
     {
         if (Sc.InPlayMode == false)
         {
-            stopInspector = true;
+            inspectorRunning = false;
             //Debug.LogWarning("Dropdown SELECTED: start: " + start);
         }
     }
