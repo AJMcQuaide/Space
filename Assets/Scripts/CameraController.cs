@@ -1,3 +1,4 @@
+using System.Security.Cryptography;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -16,7 +17,7 @@ public class CameraController : MonoBehaviour
     SpaceController sc;
 
     /// <summary>
-    /// The celestial body object that the camera is tracking
+    /// A reference to the CelestialBody that is tracked or was last tracked
     /// </summary>
     [SerializeField]
     CelestialBody cameraTrackedObject;
@@ -25,18 +26,24 @@ public class CameraController : MonoBehaviour
         get { return cameraTrackedObject; } 
         set
         {
-            if (cameraTrackedObject != value)
+            if (value != cameraTrackedObject)
             {
-                if (cameraTrackedObject != null)
+                //If switching from null to a Celestial Body
+                if (value != null)
+                {
+                    cameraTrackedObject = value;
+                    cameraTrackedObject.Selected = true;
+                }
+                //If switching from Celestial Body to null
+                else
                 {
                     cameraTrackedObject.Selected = false;
+                    cameraTrackedObject = value;
                 }
-                cameraTrackedObject = value;
-                cameraTrackedObject.Selected = true;
             }
         }
     }
-    
+
     bool trackObject;
     /// <summary>
     /// If the camera is tracking an object
@@ -138,14 +145,13 @@ public class CameraController : MonoBehaviour
         if (Mouse.current.rightButton.wasPressedThisFrame)
         {
             cameraTrackedObject.Selected = false;
-            TrackObject = false;
             cameraTrackedObject = null;
             Inspector.InspectorRunning = false;
             Inspector.gameObject.SetActive(false);
         }
 
         //Track the object with the camera
-        if (TrackObject)
+        if (CameraTrackedObject != null && TrackObject)
         {
             Target = CameraTrackedObject.transform.position;
         }
@@ -261,8 +267,8 @@ public class CameraController : MonoBehaviour
     /// </summary>
     void SelectCelestialBody()
     {
-        TrackObject = true;
         CameraTrackedObject = Picked.GetComponent<CelestialBody>();
+        TrackObject = true;
         AudioController.PlaySound(AudioController.Instance.PlanetFocusSound, 0.75f);
 
         //Set the rotation tool starting direction on clicking a celestial body

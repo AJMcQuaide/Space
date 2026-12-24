@@ -81,7 +81,7 @@ public class Inspector : MonoBehaviour
         while (inspectorRunning == true && cb != null)
         {
             PullInspectorValues();
-            Debug.LogWarning("Inspector cycle");
+            //Debug.LogWarning("Inspector cycle");
             yield return delay;
         }
         Debug.LogWarning("Inspector Ended");
@@ -199,12 +199,16 @@ public class Inspector : MonoBehaviour
     /// <param name="text"></param>
     /// <param name="start"></param>
     /// <param name="end"></param>
-    public void OnInputFieldSelected(string text, int start, int end)
+    void OnInputFieldSelected(string text, int start, int end)
     {
         if (Sc.InPlayMode == false)
         {
             inspectorRunning = false;
             //Debug.LogWarning("Input field SELECTED: " + text + " start: " + start + " end: " + end);
+        }
+        else
+        {
+            AudioController.PlaySound(AudioController.Instance.ErrorSound, 1f);
         }
     }
 
@@ -212,7 +216,7 @@ public class Inspector : MonoBehaviour
     /// Called when you click on a dropdown input field
     /// </summary>
     /// <param name="start"></param>
-    public void OnInputFieldSelected(int start)
+    void OnInputFieldSelected(int start)
     {
         if (Sc.InPlayMode == false)
         {
@@ -221,20 +225,11 @@ public class Inspector : MonoBehaviour
         }
     }
 
-    ///// <summary>
-    ///// Called when you click off of an inspector input field
-    ///// </summary>
-    ///// <param name="text"></param>
-    ///// <param name="start"></param>
-    ///// <param name="end"></param>
-    //public void OnInputFieldDeSelected()
-    //{
-    //    inspectorInputFieldSelected = false;
-
-    //    //Start the coroutine which pulls inspector data once you de select
-    //    //If you clicked inside of a inspector field, but didnt click 'Update' new pulled data overwrites your input
-    //    StartCoroutine(UpdateInspector());
-    //}
+    public void DeleteCelestialBody()
+    {
+        Destroy(sc.Cc.CameraTrackedObject.gameObject);
+        Sc.Cc.CameraTrackedObject = null;
+    }
 
     private void OnEnable()
     {

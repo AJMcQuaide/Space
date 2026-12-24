@@ -158,11 +158,11 @@ public class Manipulation : MonoBehaviour
             //Any click release cancels dragging operation
             else if (Mouse.current.leftButton.wasReleasedThisFrame)
             {
-                if (moveToolActive == false)
-                {
-                    //Update the velocity of the celestiabl body after using rotation tool
-                    //cc.CameraTrackedObject.ResetVelocity();
-                }
+                //if (moveToolActive == false)
+                //{
+                //    //Update the velocity of the celestiabl body after using rotation tool
+                //    sc.Cc.CameraTrackedObject.ResetVelocity();
+                //}
                 isDragging = false;
                 rotationAxis = null;
             }

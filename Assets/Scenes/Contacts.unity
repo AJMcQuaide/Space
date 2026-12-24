@@ -1118,17 +1118,6 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: ab25919e282f1ac4a950e80376533e23, type: 3}
---- !u!114 &1393689363 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 8102718194497992254, guid: 282072b3505e1bd4ba7fe11950b7301f, type: 3}
-  m_PrefabInstance: {fileID: 6434734001382937501}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 2da0c512f12947e489f739169773d7ca, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!114 &1429844600 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 5156441863841884107, guid: 7258ffb771c449b438cf0ab8b7478a08, type: 3}
@@ -1793,10 +1782,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
-    - target: {fileID: 109055445801427298, guid: 282072b3505e1bd4ba7fe11950b7301f, type: 3}
-      propertyPath: m_AnchoredPosition.y
-      value: 60
-      objectReference: {fileID: 0}
     - target: {fileID: 812418431011414668, guid: 282072b3505e1bd4ba7fe11950b7301f, type: 3}
       propertyPath: m_Pivot.x
       value: 0
@@ -1877,30 +1862,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 1547928726782250851, guid: 282072b3505e1bd4ba7fe11950b7301f, type: 3}
-      propertyPath: m_AnchoredPosition.y
-      value: -120
-      objectReference: {fileID: 0}
-    - target: {fileID: 2105547961073485629, guid: 282072b3505e1bd4ba7fe11950b7301f, type: 3}
-      propertyPath: m_AnchoredPosition.y
-      value: -157.7
-      objectReference: {fileID: 0}
     - target: {fileID: 2169167023075750638, guid: 282072b3505e1bd4ba7fe11950b7301f, type: 3}
       propertyPath: m_OnValueChanged.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
       objectReference: {fileID: 6103252648243364632}
-    - target: {fileID: 2501060455457707718, guid: 282072b3505e1bd4ba7fe11950b7301f, type: 3}
-      propertyPath: m_SizeDelta.y
-      value: 35
-      objectReference: {fileID: 0}
-    - target: {fileID: 2501060455457707718, guid: 282072b3505e1bd4ba7fe11950b7301f, type: 3}
-      propertyPath: m_AnchoredPosition.y
-      value: 150
-      objectReference: {fileID: 0}
-    - target: {fileID: 2593285196276643329, guid: 282072b3505e1bd4ba7fe11950b7301f, type: 3}
-      propertyPath: nameText
-      value: 
-      objectReference: {fileID: 1393689363}
     - target: {fileID: 2715905377745387431, guid: 282072b3505e1bd4ba7fe11950b7301f, type: 3}
       propertyPath: m_Name
       value: Canvas
@@ -1913,30 +1878,10 @@ PrefabInstance:
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
       objectReference: {fileID: 1651822361}
-    - target: {fileID: 5184937631816787902, guid: 282072b3505e1bd4ba7fe11950b7301f, type: 3}
-      propertyPath: m_fontColor.b
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 5184937631816787902, guid: 282072b3505e1bd4ba7fe11950b7301f, type: 3}
-      propertyPath: m_fontColor.g
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 5184937631816787902, guid: 282072b3505e1bd4ba7fe11950b7301f, type: 3}
-      propertyPath: m_fontColor.r
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 5184937631816787902, guid: 282072b3505e1bd4ba7fe11950b7301f, type: 3}
-      propertyPath: m_fontColor32.rgba
-      value: 4294967295
-      objectReference: {fileID: 0}
     - target: {fileID: 5224731139544273357, guid: 282072b3505e1bd4ba7fe11950b7301f, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
       objectReference: {fileID: 6103252648243364632}
-    - target: {fileID: 5524539732942488461, guid: 282072b3505e1bd4ba7fe11950b7301f, type: 3}
-      propertyPath: m_AnchoredPosition.y
-      value: -30
-      objectReference: {fileID: 0}
     - target: {fileID: 5596786874530698987, guid: 282072b3505e1bd4ba7fe11950b7301f, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
@@ -1949,26 +1894,6 @@ PrefabInstance:
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
       objectReference: {fileID: 1651822361}
-    - target: {fileID: 6609886066174423324, guid: 282072b3505e1bd4ba7fe11950b7301f, type: 3}
-      propertyPath: m_AnchoredPosition.y
-      value: 15
-      objectReference: {fileID: 0}
-    - target: {fileID: 6657106206248817918, guid: 282072b3505e1bd4ba7fe11950b7301f, type: 3}
-      propertyPath: m_Color.a
-      value: 0.2509804
-      objectReference: {fileID: 0}
-    - target: {fileID: 6657106206248817918, guid: 282072b3505e1bd4ba7fe11950b7301f, type: 3}
-      propertyPath: m_Color.b
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6657106206248817918, guid: 282072b3505e1bd4ba7fe11950b7301f, type: 3}
-      propertyPath: m_Color.g
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6657106206248817918, guid: 282072b3505e1bd4ba7fe11950b7301f, type: 3}
-      propertyPath: m_Color.r
-      value: 1
-      objectReference: {fileID: 0}
     - target: {fileID: 7382064947532703780, guid: 282072b3505e1bd4ba7fe11950b7301f, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
@@ -2005,14 +1930,6 @@ PrefabInstance:
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
       objectReference: {fileID: 1429844600}
-    - target: {fileID: 8742184968359352323, guid: 282072b3505e1bd4ba7fe11950b7301f, type: 3}
-      propertyPath: m_AnchoredPosition.y
-      value: 105
-      objectReference: {fileID: 0}
-    - target: {fileID: 8975054715641830703, guid: 282072b3505e1bd4ba7fe11950b7301f, type: 3}
-      propertyPath: m_AnchoredPosition.y
-      value: -75
-      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
