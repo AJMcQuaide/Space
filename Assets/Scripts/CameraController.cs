@@ -28,17 +28,16 @@ public class CameraController : MonoBehaviour
         {
             if (value != cameraTrackedObject)
             {
-                //If switching from null to a Celestial Body
-                if (value != null)
-                {
-                    cameraTrackedObject = value;
-                    cameraTrackedObject.Selected = true;
-                }
-                //If switching from Celestial Body to null
-                else
+                //De-Select the outgoing object if it's not null
+                if (cameraTrackedObject != null)
                 {
                     cameraTrackedObject.Selected = false;
-                    cameraTrackedObject = value;
+                }
+                cameraTrackedObject = value;
+                //Select the new object if it's not null
+                if (cameraTrackedObject != null)
+                {
+                    cameraTrackedObject.Selected = true;
                 }
             }
         }
